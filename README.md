@@ -1,169 +1,134 @@
-# Fibonacci Words in Art and Music
+# Route Optimizer for Shop Visits
 
-A TypeScript project exploring the artistic applications of Fibonacci words in visual art and music generation.
-
-## Overview
-
-This project demonstrates how Fibonacci words - mathematical sequences with fascinating properties - can be used to create compelling visual art and musical compositions. The absence of "00" and "111" patterns creates balanced, self-similar structures that exhibit both randomness and order.
+A Python script that optimizes routes for visiting multiple shops/addresses, considering traffic conditions, distance, and time efficiency.
 
 ## Features
 
-### 🎨 Visual Art Generation
-- Generate black-and-white grid patterns from Fibonacci words
-- Map 0 → white squares, 1 → black squares
-- Analyze symmetry, repetition, and structure
-- Export to ASCII art format
-
-### 🎵 Music Generation
-- Convert Fibonacci words to melodic sequences
-- Map 0 → step down, 1 → step up
-- Generate MIDI-style note sequences
-- Compare with random sequences
-- Visualize melody contours
-
-### 📊 Comprehensive Analysis
-- Entropy and complexity calculations
-- Self-similarity measurements
-- Pattern detection and validation
-- Artistic potential assessment
-- Comparative analysis across different n values
+- **Automatic Address Detection**: Automatically finds address columns in Excel files
+- **Traffic Optimization**: Considers traffic density based on time of day
+- **Time Calculation**: Estimates arrival times for each stop
+- **Google Maps Integration**: Optional API support for more accurate location data
+- **Excel Output**: Saves optimization results to Excel files
+- **Multi-language Support**: Works with Turkish addresses and location names
 
 ## Installation
 
+1. Clone this repository:
 ```bash
-# Install dependencies
-npm install
+git clone <repository-url>
+cd route-optimizer
+```
 
-# Build the project
-npm run build
-
-# Run the demos
-npm run dev
+2. Install required packages:
+```bash
+pip install -r requirements.txt
 ```
 
 ## Usage
 
-### Basic Fibonacci Word Generation
-
-```typescript
-import { generateFibonacciWord } from './src/fibonacci';
-
-const fibWord = generateFibonacciWord(10);
-console.log(fibWord.word); // "0100101001001010010100100101001001010010100100101001010"
-```
-
-### Visual Art Generation
-
-```typescript
-import { generateArtwork, gridToASCII } from './src/visual-art';
-
-const artwork = generateArtwork(10, { width: 20, height: 10, cellSize: 1 });
-console.log(gridToASCII(artwork.grid));
-```
-
-### Music Generation
-
-```typescript
-import { generateMusicSequence } from './src/music';
-
-const sequence = generateMusicSequence(8, {
-  startNote: 60,    // Middle C
-  stepSize: 2,      // Whole steps
-  sequenceLength: 32,
-  minNote: 48,      // C below middle C
-  maxNote: 84       // C above middle C
-});
-
-console.log(sequence.notes); // Array of MIDI note numbers
-```
-
-### Analysis
-
-```typescript
-import { analyzeFibonacciWord } from './src/analysis';
-
-const analysis = analyzeFibonacciWord(10);
-console.log(`Entropy: ${analysis.entropy}`);
-console.log(`Complexity: ${analysis.complexity}`);
-console.log(`Self-similarity: ${analysis.selfSimilarity}`);
-```
-
-## Running Demos
-
-The project includes comprehensive demonstrations:
-
+### Basic Usage
 ```bash
-npm run dev
+python route_optimizer.py path/to/your/excel/file.xlsx
 ```
 
-This will run all demos showing:
-- Fibonacci word generation and validation
-- Visual art pattern creation
-- Music sequence generation
-- Comprehensive analysis
-- Interactive exploration
-- Export capabilities
+### Advanced Usage
+```bash
+# With Google Maps API for better accuracy
+python route_optimizer.py file.xlsx --api_key YOUR_API_KEY
 
-## Mathematical Background
+# With specific starting address
+python route_optimizer.py file.xlsx --start_address "Your Starting Address"
 
-Fibonacci words are defined as:
-- F₁ = "1"
-- F₂ = "0"
-- F(n) = F(n-1) + F(n-2) for n > 2
+# With specific address column
+python route_optimizer.py file.xlsx --address_column "Address Column Name"
 
-Key properties:
-- **No "00" patterns**: Prevents large white areas in visual art
-- **No "111" patterns**: Prevents large black areas in visual art
-- **Self-similarity**: Patterns repeat at different scales
-- **Balanced structure**: Natural aesthetic appeal
-
-## Artistic Applications
-
-### Visual Arts
-- **Textile Design**: Create fabric patterns with natural flow
-- **Architecture**: Generate tile and mosaic patterns
-- **Digital Art**: Create generative artworks
-- **Brand Identity**: Design unique logos and patterns
-
-### Musical Applications
-- **Algorithmic Composition**: Generate melodies with natural phrasing
-- **Background Music**: Create ambient soundscapes
-- **Rhythmic Patterns**: Develop interesting percussion sequences
-- **Educational Tools**: Teach music theory concepts
-
-### Scientific Applications
-- **Complexity Research**: Study pattern formation
-- **Fractal Analysis**: Explore self-similar structures
-- **Pattern Recognition**: Test analysis algorithms
-- **Mathematical Education**: Demonstrate mathematical beauty
-
-## Key Insights
-
-1. **Structured Randomness**: Fibonacci words balance predictability and surprise
-2. **Natural Aesthetics**: The mathematical properties create visually and musically pleasing results
-3. **Scalability**: Patterns work well at different sizes and scales
-4. **Non-repetitive**: Despite structure, sequences don't simply repeat
-5. **Constraint-based Creativity**: Limitations ("00", "111") enhance creativity
-
-## Project Structure
-
+# Custom output file
+python route_optimizer.py file.xlsx --output custom_output.xlsx
 ```
-src/
-├── fibonacci.ts      # Core Fibonacci word generation
-├── visual-art.ts    # Visual art generation and analysis
-├── music.ts         # Music sequence generation
-├── analysis.ts      # Comprehensive analysis tools
-└── index.ts         # Main interface and demos
+
+### Command Line Options
+
+| Option | Description | Required |
+|--------|-------------|----------|
+| `excel_file` | Path to Excel file containing addresses | Yes |
+| `--api_key` | Google Maps API key (optional) | No |
+| `--address_column` | Name of column containing addresses | No |
+| `--start_address` | Starting address for route | No |
+| `--output` | Output Excel file name (default: optimized_route.xlsx) | No |
+
+## Traffic Factors
+
+The script considers different traffic conditions throughout the day:
+
+- **07:00-09:00 & 17:00-19:00**: Rush hour (50% slower)
+- **10:00-16:00 & 20:00-22:00**: Moderate traffic (20% slower)
+- **Other times**: Normal traffic conditions
+
+## Output
+
+The script generates:
+1. **Console Output**: Route summary with total distance, time, and optimized order
+2. **Excel File**: Two sheets - Summary and detailed route information
+
+### Excel Output Structure
+
+**Summary Sheet:**
+- Total distance in kilometers
+- Total time in minutes
+- Traffic factor used
+- Optimization timestamp
+
+**Optimized Route Sheet:**
+- Stop number
+- Address
+- Next address
+- Distance between stops
+- Estimated travel time
+- Arrival time
+
+## Excel File Requirements
+
+Your Excel file should contain addresses in a column. The script automatically detects columns with names containing:
+- `adres`
+- `address`
+- `lokasyon`
+- `location`
+
+If no such column is found, it will search for text that looks like addresses.
+
+## Google Maps API (Optional)
+
+For more accurate geocoding and routing, you can use Google Maps API:
+
+1. Get an API key from [Google Cloud Console](https://console.cloud.google.com/)
+2. Enable the following APIs:
+   - Geocoding API
+   - Maps JavaScript API
+   - Directions API (optional)
+3. Use the `--api_key` parameter when running the script
+
+Without API key, the script uses OpenStreetMap Nominatim service (free but rate-limited).
+
+## Examples
+
+### Turkish Addresses Example
+```bash
+python route_optimizer.py shops.xlsx --address_column "Dükkan Adresleri"
+```
+
+### English Addresses Example
+```bash
+python route_optimizer.py stores.xlsx --api_key "YOUR_API_KEY"
 ```
 
 ## Contributing
 
-Feel free to experiment with:
-- Different mapping strategies (colors, musical intervals)
-- Additional analysis methods
-- Export formats (images, MIDI files)
-- Integration with other artistic tools
+Feel free to submit issues and enhancement requests!
 
 ## License
 
-MIT License - feel free to use this project for educational and artistic purposes.
+This project is open source and available under the [MIT License](LICENSE).
+
+## Support
+
+If you encounter any issues or have questions, please create an issue in the repository.
